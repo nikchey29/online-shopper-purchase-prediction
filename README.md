@@ -51,7 +51,7 @@ The notebook downloads the data directly from UCI, so no data file is stored her
 
 ## How to run it
 
-1. Open `purchase_prediction.ipynb` in Google Colab (or Jupyter).
+1. Open `Thesis_Online_Shopper_Purchase_Prediction.ipynb` in Google Colab (or Jupyter).
 2. Choose Runtime → Run all.
 
 No installation is needed in Colab. Locally you need Python 3 with pandas, scikit-learn and matplotlib.
