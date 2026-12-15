@@ -24,16 +24,17 @@ The notebook downloads the data directly from UCI, so no data file is stored her
 
 ## What is in the notebook
 
-`purchase_prediction.ipynb` goes through these steps:
+`Thesis_Online_Shopper_Purchase_Prediction.ipynb` goes through these steps:
 
-1. Load and explore the data (buyers vs non-buyers, visitor types, months)
-2. Prepare the data (one-hot encoding of the category columns)
-3. Split into 80% training and 20% test data, keeping the same share of buyers in both
-4. Train four models: a baseline that always predicts "no purchase", logistic regression, a decision tree and a random forest
-5. Evaluate them with accuracy, precision, recall, F1 and ROC-AUC
-6. Repeat everything without the `PageValues` feature, because it is partly calculated from purchase data
-7. Look at feature importance and the confusion matrix of the random forest
-8. Check stability with 5-fold cross-validation
+1. Print the Python and package versions used
+2. Load and explore the data (buyers vs non-buyers, visitor types, months)
+3. Prepare the data (one-hot encoding of the category columns)
+4. Split into 80% training and 20% test data, keeping the same share of buyers in both
+5. Train four models: a baseline that always predicts "no purchase", logistic regression, a decision tree and a random forest
+6. Evaluate them with accuracy, precision, recall, F1 and ROC-AUC
+7. Repeat everything without the `PageValues` feature, because it is partly calculated from purchase data
+8. Look at feature importance and the confusion matrix of the random forest
+9. Check stability with 5-fold cross-validation
 
 ## Main results (test data)
 
@@ -49,12 +50,20 @@ The notebook downloads the data directly from UCI, so no data file is stored her
 - Without `PageValues`, the random forest's F1 drops from 0.651 to 0.393 and its ROC-AUC from 0.923 to 0.767. Most of the signal comes from this one feature, but the other behaviours still predict better than chance.
 - The most important features were PageValues, ExitRates, ProductRelated_Duration, ProductRelated and BounceRates.
 
+5-fold cross-validation on the training data gave the same ranking (mean F1 ± standard deviation):
+
+| Model | F1 |
+|---|---|
+| Logistic regression | 0.615 ± 0.021 |
+| Decision tree | 0.630 ± 0.011 |
+| Random forest | 0.675 ± 0.019 |
+
 ## How to run it
 
 1. Open `Thesis_Online_Shopper_Purchase_Prediction.ipynb` in Google Colab (or Jupyter).
 2. Choose Runtime → Run all.
 
-No installation is needed in Colab. Locally you need Python 3 with pandas, scikit-learn and matplotlib.
+No installation is needed in Colab. The results above were produced with Python 3.13.18, pandas 2.2.3, NumPy 2.4.6, matplotlib 3.10.0 and scikit-learn 1.6.1. Other versions may give very slightly different numbers.
 
 ## Limitations
 
